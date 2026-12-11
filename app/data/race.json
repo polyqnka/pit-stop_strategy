@@ -1,0 +1,20 @@
+{
+  "race_laps": 40,
+  "pit_loss_seconds": {
+    "min": 18,
+    "max": 22
+  },
+  "pit_loss_mode": "guaranteed",
+  "tires": {
+    "soft": {
+      "base_lap_time_seconds": 90.0,
+      "degradation_seconds_per_lap": 0.25,
+      "max_stint_laps": 20
+    },
+    "medium": {
+      "base_lap_time_seconds": 91.0,
+      "degradation_seconds_per_lap": 0.10,
+      "max_stint_laps": 30
+    }
+  }
+}
