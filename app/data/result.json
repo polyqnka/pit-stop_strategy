@@ -1,0 +1,56 @@
+{
+  "strategies": [
+    {
+      "first_tire": "soft",
+      "second_tire": "medium",
+      "stop_after_lap": 14,
+      "first_stint_laps": 14,
+      "second_stint_laps": 26,
+      "first_stint_time_seconds": 1282.75,
+      "second_stint_time_seconds": 2398.5,
+      "pit_loss_seconds": 20.0,
+      "total_time_seconds": 3701.25
+    },
+    {
+      "first_tire": "soft",
+      "second_tire": "medium",
+      "stop_after_lap": 15,
+      "first_stint_laps": 15,
+      "second_stint_laps": 25,
+      "first_stint_time_seconds": 1376.25,
+      "second_stint_time_seconds": 2305.0,
+      "pit_loss_seconds": 20.0,
+      "total_time_seconds": 3701.25
+    },
+    {
+      "first_tire": "medium",
+      "second_tire": "soft",
+      "stop_after_lap": 25,
+      "first_stint_laps": 25,
+      "second_stint_laps": 15,
+      "first_stint_time_seconds": 2305.0,
+      "second_stint_time_seconds": 1376.25,
+      "pit_loss_seconds": 20.0,
+      "total_time_seconds": 3701.25
+    },
+    {
+      "first_tire": "medium",
+      "second_tire": "soft",
+      "stop_after_lap": 26,
+      "first_stint_laps": 26,
+      "second_stint_laps": 14,
+      "first_stint_time_seconds": 2398.5,
+      "second_stint_time_seconds": 1282.75,
+      "pit_loss_seconds": 20.0,
+      "total_time_seconds": 3701.25
+    }
+  ],
+  "log": {
+    "checked_strategies": 78,
+    "feasible_strategies": 22,
+    "pit_loss_mode": "expected",
+    "pit_loss_used_seconds": 20.0,
+    "best_total_time_seconds": 3701.25
+  },
+  "constraints_check": "Все найденные стратегии допустимы."
+}

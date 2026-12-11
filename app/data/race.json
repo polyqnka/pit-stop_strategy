@@ -4,7 +4,7 @@
     "min": 18,
     "max": 22
   },
-  "pit_loss_mode": "guaranteed",
+  "pit_loss_mode": "expected",
   "tires": {
     "soft": {
       "base_lap_time_seconds": 90.0,

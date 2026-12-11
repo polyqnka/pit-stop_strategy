@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <title>Pitwall — стратегия пит-стопа</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Pitwall, главная">
+        <span class="brand-mark">P</span><span>PITWALL<span class="brand-dot">.</span></span>
+      </a>
+      <span class="top-note"><span class="live-dot"></span> Учебная модель стратегии</span>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">ПРОЕКТ ПО МЕТОДАМ ОПТИМИЗАЦИИ</p>
+        <h1>Каждый круг<br><span>имеет значение.</span></h1>
+        <p class="hero-text">Подберите момент пит-стопа и порядок использования Soft и Medium. Модель сравнит допустимые стратегии и найдёт варианты с минимальным временем гонки.</p>
+      </div>
+      <div class="hero-badge"><span class="badge-number">01</span><span>ОБЯЗАТЕЛЬНЫЙ<br>ПИТ-СТОП</span></div>
+    </section>
+
+    <section class="workspace">
+      <aside class="panel inputs-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">НАСТРОЙКИ СЦЕНАРИЯ</p><h2>Параметры гонки</h2></div>
+          <button class="text-button" id="resetButton" type="button">Сбросить</button>
+        </div>
+        <form id="raceForm">
+          <label class="field">
+            <span>Длина гонки <small>кругов</small></span>
+            <input id="raceLaps" type="number" min="2" step="1" value="40" required>
+          </label>
+          <div class="section-label"><span class="tire-dot soft-dot"></span> SOFT <span class="section-rule"></span></div>
+          <div class="field-grid">
+            <label class="field"><span>Базовый круг <small>сек.</small></span><input id="softBase" type="number" min="0.1" step="0.1" value="90" required></label>
+            <label class="field"><span>Износ <small>сек./круг</small></span><input id="softDeg" type="number" min="0" step="0.01" value="0.25" required></label>
+          </div>
+          <label class="field"><span>Макс. отрезок <small>кругов</small></span><input id="softMax" type="number" min="1" step="1" value="20" required></label>
+
+          <div class="section-label"><span class="tire-dot medium-dot"></span> MEDIUM <span class="section-rule"></span></div>
+          <div class="field-grid">
+            <label class="field"><span>Базовый круг <small>сек.</small></span><input id="mediumBase" type="number" min="0.1" step="0.1" value="91" required></label>
+            <label class="field"><span>Износ <small>сек./круг</small></span><input id="mediumDeg" type="number" min="0" step="0.01" value="0.10" required></label>
+          </div>
+          <label class="field"><span>Макс. отрезок <small>кругов</small></span><input id="mediumMax" type="number" min="1" step="1" value="30" required></label>
+
+          <div class="section-label pit-label"><span class="pit-icon">↗</span> ПИТ-СТОП <span class="section-rule"></span></div>
+          <div class="field-grid">
+            <label class="field"><span>Потеря, от <small>сек.</small></span><input id="pitMin" type="number" min="0" step="0.1" value="18" required></label>
+            <label class="field"><span>Потеря, до <small>сек.</small></span><input id="pitMax" type="number" min="0" step="0.1" value="22" required></label>
+          </div>
+          <label class="field"><span>Критерий расчёта</span>
+            <select id="mode"><option value="expected">Среднее время</option><option value="guaranteed">Гарантированный (худший случай)</option></select>
+          </label>
+          <button class="calculate-button" type="submit"><span>Рассчитать стратегию</span><span class="button-arrow">→</span></button>
+          <p class="error-message" id="errorMessage" role="alert" aria-live="polite"></p>
+        </form>
+      </aside>
+
+      <section class="results-column" aria-live="polite">
+        <div class="panel result-panel">
+          <div class="panel-heading result-heading">
+            <div><p class="eyebrow">РЕЗУЛЬТАТ ОПТИМИЗАЦИИ</p><h2 id="resultTitle">Лучшая стратегия</h2></div>
+            <span class="mode-chip" id="modeChip">СРЕДНЕЕ</span>
+          </div>
+          <div class="result-empty" id="emptyState">
+            <div class="empty-visual"><span></span><span></span><span></span><i>↗</i></div>
+            <p>Настройте параметры и запустите расчёт, чтобы увидеть оптимальный план гонки.</p>
+          </div>
+          <div id="resultContent" hidden>
+            <div class="hero-result">
+              <div><span class="result-label">РАСЧЁТНОЕ ВРЕМЯ</span><div class="big-time"><span id="bestTime">—</span><small>сек.</small></div></div>
+              <div class="stop-callout"><span class="result-label">ПИТ-СТОП ПОСЛЕ</span><strong>КРУГА <span id="bestLap">—</span></strong></div>
+            </div>
+            <div class="strategy-line" id="strategyLine"></div>
+            <div class="result-details" id="resultDetails"></div>
+            <p class="ties-note" id="tiesNote"></p>
+          </div>
+        </div>
+
+        <div class="panel chart-panel">
+          <div class="panel-heading chart-heading"><div><p class="eyebrow">ПЕРЕБОР ДОПУСТИМЫХ ВАРИАНТОВ</p><h2>Время по кругу остановки</h2></div><span class="chart-legend"><i></i> Soft → Medium</span></div>
+          <div class="chart-wrap"><canvas id="strategyChart" aria-label="График времени гонки по кругу остановки"></canvas><div class="chart-empty" id="chartEmpty">График появится после расчёта</div></div>
+          <div class="chart-axis"><span>Раньше</span><span>Круг пит-стопа</span><span>Позже</span></div>
+        </div>
+        <p class="disclaimer">Учебная модель: учитывает один обязательный пит-стоп, линейный износ шин и заданные параметры. Не предназначена для реальных гоночных решений.</p>
+      </section>
+    </section>
+
+    <footer><span>PITWALL<span class="brand-dot">.</span> OPTIMIZATION PROJECT</span><span>Soft + Medium <b>·</b> один пит-стоп</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

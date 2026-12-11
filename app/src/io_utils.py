@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from model import RaceConfig, Tire
+from .model import RaceConfig, Tire
 
 
 def _positive_number(value, field_name: str) -> float:

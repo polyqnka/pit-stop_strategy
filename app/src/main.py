@@ -1,8 +1,8 @@
 import argparse
 import sys
 
-from io_utils import load_config, save_result
-from optimizer import find_optimal_strategies
+from src.io_utils import load_config, save_result
+from src.optimizer import find_optimal_strategies
 
 
 def main() -> int:
