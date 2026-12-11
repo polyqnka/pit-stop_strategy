@@ -1,6 +1,6 @@
 from dataclasses import asdict, dataclass
 
-from model import RaceConfig, Tire, stint_time
+from .model import RaceConfig, stint_time
 
 
 @dataclass(frozen=True)

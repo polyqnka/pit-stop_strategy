@@ -113,14 +113,13 @@ function drawChart(config, candidates, winners) {
   ctx.scale(ratio, ratio);
   const width = rect.width;
   const height = rect.height;
-  const points = candidates.filter(item => item.first.key === 'soft').sort((a, b) => a.stop - b.stop);
-  const min = Math.min(...points.map(item => item.total));
-  const max = Math.max(...points.map(item => item.total));
+  const min = Math.min(...candidates.map(item => item.total));
+  const max = Math.max(...candidates.map(item => item.total));
   const pad = { left: 42, right: 12, top: 15, bottom: 24 };
   const plotW = width - pad.left - pad.right;
   const plotH = height - pad.top - pad.bottom;
   const range = Math.max(max - min, 1);
-  const x = index => pad.left + (points.length <= 1 ? 0 : index * plotW / (points.length - 1));
+  const x = stop => pad.left + (stop - 1) * plotW / Math.max(config.laps - 2, 1);
   const y = value => pad.top + (max - value) / range * plotH;
 
   ctx.clearRect(0, 0, width, height);
@@ -134,20 +133,28 @@ function drawChart(config, candidates, winners) {
     ctx.beginPath(); ctx.moveTo(pad.left, yy); ctx.lineTo(width - pad.right, yy); ctx.stroke();
     ctx.fillText(labelValue.toFixed(1), 0, yy + 3);
   }
-  ctx.beginPath();
-  points.forEach((point, index) => index ? ctx.lineTo(x(index), y(point.total)) : ctx.moveTo(x(index), y(point.total)));
-  ctx.strokeStyle = '#d8ff3e'; ctx.lineWidth = 2; ctx.stroke();
-  const winningStops = new Set(winners.filter(item => item.first.key === 'soft').map(item => item.stop));
-  points.forEach((point, index) => {
-    ctx.beginPath(); ctx.arc(x(index), y(point.total), winningStops.has(point.stop) ? 4 : 2.5, 0, Math.PI * 2);
-    ctx.fillStyle = winningStops.has(point.stop) ? '#d8ff3e' : '#85868e'; ctx.fill();
-  });
-  if (points.length) {
-    ctx.fillStyle = '#777881';
-    ctx.fillText(String(points[0].stop), pad.left, height - 4);
-    const last = String(points[points.length - 1].stop);
-    ctx.fillText(last, width - pad.right - ctx.measureText(last).width, height - 4);
+  const series = [
+    { key: 'soft', color: '#d8ff3e' },
+    { key: 'medium', color: '#6ca6ff' },
+  ];
+  for (const item of series) {
+    const points = candidates.filter(candidate => candidate.first.key === item.key)
+      .sort((a, b) => a.stop - b.stop);
+    ctx.beginPath();
+    points.forEach((point, index) => index
+      ? ctx.lineTo(x(point.stop), y(point.total))
+      : ctx.moveTo(x(point.stop), y(point.total)));
+    ctx.strokeStyle = item.color; ctx.lineWidth = 2; ctx.stroke();
+    const winningStops = new Set(winners.filter(winner => winner.first.key === item.key).map(winner => winner.stop));
+    points.forEach(point => {
+      ctx.beginPath(); ctx.arc(x(point.stop), y(point.total), winningStops.has(point.stop) ? 4 : 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = winningStops.has(point.stop) ? item.color : '#85868e'; ctx.fill();
+    });
   }
+  ctx.fillStyle = '#777881';
+  ctx.fillText('1', pad.left, height - 4);
+  const last = String(config.laps - 1);
+  ctx.fillText(last, width - pad.right - ctx.measureText(last).width, height - 4);
 }
 
 form.addEventListener('submit', event => {

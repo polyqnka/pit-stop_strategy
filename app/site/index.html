@@ -85,11 +85,28 @@
         </div>
 
         <div class="panel chart-panel">
-          <div class="panel-heading chart-heading"><div><p class="eyebrow">ПЕРЕБОР ДОПУСТИМЫХ ВАРИАНТОВ</p><h2>Время по кругу остановки</h2></div><span class="chart-legend"><i></i> Soft → Medium</span></div>
+          <div class="panel-heading chart-heading"><div><p class="eyebrow">ПЕРЕБОР ДОПУСТИМЫХ ВАРИАНТОВ</p><h2>Время по кругу остановки</h2></div><span class="chart-legend"><span><i class="legend-soft"></i>Soft → Medium</span><span><i class="legend-medium"></i>Medium → Soft</span></span></div>
           <div class="chart-wrap"><canvas id="strategyChart" aria-label="График времени гонки по кругу остановки"></canvas><div class="chart-empty" id="chartEmpty">График появится после расчёта</div></div>
           <div class="chart-axis"><span>Раньше</span><span>Круг пит-стопа</span><span>Позже</span></div>
         </div>
-        <p class="disclaimer">Учебная модель: учитывает один обязательный пит-стоп, линейный износ шин и заданные параметры. Не предназначена для реальных гоночных решений.</p>
+        <section class="panel project-panel">
+          <div class="panel-heading"><div><p class="eyebrow">МЕТОДЫ ОПТИМИЗАЦИИ</p><h2>Как выбирается стратегия</h2></div><span class="method-tag">ТОЧНЫЙ ПЕРЕБОР</span></div>
+          <div class="project-grid">
+            <article class="project-card"><span class="project-number">01</span><h3>Переменные решения</h3><p>Порядок шин до и после остановки и круг пит-стопа <code>k</code>. Проверяются оба порядка: Soft → Medium и Medium → Soft.</p></article>
+            <article class="project-card"><span class="project-number">02</span><h3>Целевая функция</h3><p>Минимизируется время двух отрезков плюс потеря времени на пит-стопе. Износ шин задаётся параметрами сценария.</p></article>
+            <article class="project-card"><span class="project-number">03</span><h3>Ограничения</h3><p>Ровно одна остановка, используются обе смеси, возраст каждого комплекта не превышает заданный максимум.</p></article>
+            <article class="project-card"><span class="project-number">04</span><h3>Почему перебор</h3><p>Множество вариантов конечно и невелико. Перебор проверяет каждый допустимый план и гарантирует глобальный минимум для этой модели.</p></article>
+          </div>
+          <div class="system-flow"><span>Параметры</span><b>→</b><span>Проверка</span><b>→</b><span>Перебор стратегий</span><b>→</b><span>Лучший план и график</span></div>
+          <p class="project-note">В браузере расчёт выполняет JavaScript в <code>app/site/app.js</code>. Python CLI в <code>app/src/</code> реализует ту же математическую модель отдельно; <code>app/run_site.py</code> только раздаёт статические файлы. Подробности — в <code>docs/</code> и <code>design/</code>.</p>
+        </section>
+        <section class="panel data-panel">
+          <div class="panel-heading"><div><p class="eyebrow">ДОПОЛНИТЕЛЬНЫЙ АНАЛИЗ ДАННЫХ</p><h2>Наблюдаемые пит-стопы</h2></div><span class="mode-chip">KAGGLE · TRAIN.CSV</span></div>
+          <p class="data-copy">Для описательного анализа взяты только Soft и Medium. Метка <code>PitNextLap</code> показывает пит-стоп на следующем круге; это наблюдаемое поведение из обучающей выборки, а не целевая функция оптимизатора.</p>
+          <div class="data-stats"><div><span>SOFT</span><strong>10,30% → 24,33%</strong><small>частота метки в возрастных группах 1–5 и 11–15 кругов</small></div><div><span>MEDIUM</span><strong>2,95% → 36,58%</strong><small>частота метки в возрастных группах 1–5 и 36+ кругов</small></div></div>
+          <p class="data-footnote">Файл соревнования вдохновлён F1 Strategy Dataset и не идентичен исходному набору. Сводка и ограничения описаны в <code>docs/07_dataset_analysis.md</code>; параметры износа оптимизатора не калибруются простыми средними по этой выборке.</p>
+        </section>
+        <p class="disclaimer">Учебная модель: один обязательный пит-стоп, два типа шин и линейный износ. Синтетические параметры не предназначены для реальных гоночных решений.</p>
       </section>
     </section>
 
