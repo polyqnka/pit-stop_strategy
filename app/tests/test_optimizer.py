@@ -26,6 +26,12 @@ class OptimizerTests(unittest.TestCase):
         strategies, log = find_optimal_strategies(sample_config())
         self.assertAlmostEqual(log["best_total_time_seconds"], 3701.25)
         self.assertEqual(len(strategies), 4)
+        for strategy in strategies:
+            self.assertGreaterEqual(strategy.first_stint_laps, 1)
+            self.assertLessEqual(strategy.first_stint_laps, 20 if strategy.first_tire == "soft" else 30)
+            self.assertGreaterEqual(strategy.second_stint_laps, 1)
+            self.assertLessEqual(strategy.second_stint_laps, 20 if strategy.second_tire == "soft" else 30)
+            self.assertEqual(strategy.first_stint_laps + strategy.second_stint_laps, 40)
 
     def test_guaranteed_mode_adds_two_seconds(self):
         _, expected_log = find_optimal_strategies(sample_config("expected"))
@@ -41,6 +47,11 @@ class OptimizerTests(unittest.TestCase):
     def test_infeasible_race(self):
         with self.assertRaises(ValueError):
             find_optimal_strategies(sample_config(race_laps=60))
+
+    def test_checked_candidate_count(self):
+        _, log = find_optimal_strategies(sample_config())
+        self.assertEqual(log["checked_strategies"], 2 * (40 - 1))
+        self.assertLessEqual(log["feasible_strategies"], log["checked_strategies"])
 
 
 if __name__ == "__main__":

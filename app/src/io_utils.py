@@ -1,7 +1,15 @@
 import json
+import math
 from pathlib import Path
 
 from .model import RaceConfig, Tire
+
+
+def _is_finite_number(value) -> bool:
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
 
 
 def _positive_number(value, field_name: str) -> float:
@@ -9,6 +17,8 @@ def _positive_number(value, field_name: str) -> float:
         raise ValueError(f"{field_name} должно быть числом.")
     if value <= 0:
         raise ValueError(f"{field_name} должно быть больше нуля.")
+    if not _is_finite_number(value):
+        raise ValueError(f"{field_name} должно быть конечным числом.")
     return float(value)
 
 
@@ -39,6 +49,8 @@ def load_config(path: str | Path) -> RaceConfig:
                         (pit_max, "pit_loss_seconds.max")):
         if isinstance(value, bool) or not isinstance(value, (int, float)):
             raise ValueError(f"{name} должно быть числом.")
+        if not _is_finite_number(value):
+            raise ValueError(f"{name} должно быть конечным числом.")
         if value < 0:
             raise ValueError(f"{name} не может быть отрицательным.")
 
@@ -73,6 +85,7 @@ def load_config(path: str | Path) -> RaceConfig:
             isinstance(degradation, bool)
             or not isinstance(degradation, (int, float))
             or degradation < 0
+            or not _is_finite_number(degradation)
         ):
             raise ValueError(
                 f"tires.{name}.degradation_seconds_per_lap "
