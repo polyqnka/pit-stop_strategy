@@ -1,0 +1,19 @@
+flowchart LR
+    U[Пользователь]
+    subgraph CLI[Python CLI]
+      MAIN[main.py: запуск и вывод]
+      IO[io_utils.py: JSON и валидация]
+      MODEL[model.py: данные и формулы]
+      OPT[optimizer.py: полный перебор]
+      OUT[result.json]
+      MAIN --> IO --> MODEL --> OPT --> IO --> OUT
+      OPT --> MAIN
+    end
+    subgraph WEB[Браузерный сайт]
+      PAGE[index.html + styles.css]
+      JS[app.js: ввод, валидация, модель и перебор]
+      VIEW[Таблица и график]
+      PAGE --> JS --> VIEW
+    end
+    U --> MAIN
+    U --> PAGE

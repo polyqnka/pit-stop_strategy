@@ -1,50 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1160" viewBox="0 0 1000 1160" role="img" aria-labelledby="title desc">
-  <title id="title">Схема алгоритма оптимизации стратегии пит-стопа</title>
-  <desc id="desc">Ввод, проверка, полный перебор допустимых порядков шин и кругов остановки, обновление лучшего решения и вывод результата.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="740" viewBox="0 0 1000 740" role="img" aria-labelledby="title desc">
+  <title id="title">Схема верхнего уровня</title>
+  <desc id="desc">Ввод, проверка, полный перебор, вывод результата и завершение.</desc>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#273044"/></marker>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#25324a"/></marker>
     <style>
-      .shape{fill:#fff;stroke:#273044;stroke-width:2.2}.term{fill:#eaf1ff;stroke:#273044;stroke-width:2.2}.process{fill:#f7f9fc}.decision{fill:#fff8df}.io{fill:#edf8f2}.line{fill:none;stroke:#273044;stroke-width:2;marker-end:url(#arrow)}.label{font:16px Arial,sans-serif;fill:#172033;text-anchor:middle}.small{font:14px Arial,sans-serif;fill:#364154}.branch{font:14px Arial,sans-serif;fill:#364154;font-weight:bold}
+      .edge{fill:none;stroke:#25324a;stroke-width:2.5;marker-end:url(#arrow)}
+      .term{fill:#e9f0ff;stroke:#25324a;stroke-width:2.5}
+      .proc{fill:#f4f6fb;stroke:#25324a;stroke-width:2.5}
+      .decision{fill:#fff6dd;stroke:#25324a;stroke-width:2.5}
+      .io{fill:#edf8f1;stroke:#25324a;stroke-width:2.5}
+      .label{font:18px Arial,sans-serif;fill:#162238;text-anchor:middle}
+      .branch{font:16px Arial,sans-serif;fill:#34435b;font-weight:bold}
     </style>
   </defs>
-  <!-- Start -->
-  <ellipse class="term" cx="500" cy="42" rx="115" ry="28"/><text class="label" x="500" y="48">Начало</text>
-  <path class="line" d="M500 70 V95"/>
-  <!-- Input -->
-  <path class="io" d="M330 98 H670 L650 158 H310 Z"/><text class="label" x="490" y="124"><tspan x="490">Ввести длину гонки, параметры шин,</tspan><tspan x="490" dy="20">диапазон pit loss и режим</tspan></text>
-  <path class="line" d="M490 158 V188"/>
-  <!-- Validate -->
-  <path class="decision" d="M490 188 L620 250 L490 312 L360 250 Z"/><text class="label" x="490" y="246"><tspan x="490">Данные корректны</tspan><tspan x="490" dy="20">и есть допустимый план?</tspan></text>
-  <text class="branch" x="633" y="244">нет</text><path class="line" d="M620 250 H770"/>
-  <!-- Error -->
-  <path class="io" d="M785 218 H965 L950 278 H770 Z"/><text class="label" x="868" y="244"><tspan x="868">Показать</tspan><tspan x="868" dy="19">сообщение об ошибке</tspan></text>
-  <path class="line" d="M868 278 V316"/>
-  <ellipse class="term" cx="868" cy="345" rx="82" ry="25"/><text class="label" x="868" y="351">Конец</text>
-  <text class="branch" x="500" y="332">да</text><path class="line" d="M490 312 V355"/>
-  <!-- Initialize -->
-  <rect class="shape process" x="330" y="355" width="320" height="62" rx="4"/><text class="label" x="490" y="382"><tspan x="490">Выбрать сценарий p;</tspan><tspan x="490" dy="20">best := +∞; winners := []</tspan></text>
-  <path class="line" d="M490 417 V445"/>
-  <!-- Enumerate -->
-  <rect class="shape process" x="330" y="445" width="320" height="62" rx="4"/><text class="label" x="490" y="472"><tspan x="490">Взять следующий порядок шин</tspan><tspan x="490" dy="20">и круг пит-стопа k</tspan></text>
-  <path class="line" d="M490 507 V535"/>
-  <!-- Feasible -->
-  <path class="decision" d="M490 535 L615 595 L490 655 L365 595 Z"/><text class="label" x="490" y="590"><tspan x="490">Оба отрезка</tspan><tspan x="490" dy="20">не длиннее лимита?</tspan></text>
-  <text class="branch" x="500" y="674">да</text><path class="line" d="M490 655 V690"/>
-  <rect class="shape process" x="330" y="690" width="320" height="66" rx="4"/><text class="label" x="490" y="718"><tspan x="490">Вычислить C₁, C₂ и</tspan><tspan x="490" dy="20">T = C₁ + C₂ + p</tspan></text>
-  <path class="line" d="M490 756 V782"/>
-  <!-- Better -->
-  <path class="decision" d="M490 782 L615 840 L490 898 L365 840 Z"/><text class="label" x="490" y="836"><tspan x="490">T меньше best</tspan><tspan x="490" dy="20">или равно ему?</tspan></text>
-  <text class="branch" x="500" y="916">да</text><path class="line" d="M490 898 V928"/>
-  <rect class="shape process" x="330" y="928" width="320" height="58" rx="4"/><text class="label" x="490" y="963">Обновить best и winners</text>
-  <path class="line" d="M650 840 H790"/>
-  <text class="branch" x="670" y="828">нет</text>
-  <path class="line" d="M650 956 H790 V1020"/>
-  <path class="line" d="M490 986 V1020 H790"/>
-  <!-- Candidate loop -->
-  <path class="decision" d="M790 1020 L900 1070 L790 1120 L680 1070 Z"/><text class="label" x="790" y="1065"><tspan x="790">Есть ещё</tspan><tspan x="790" dy="19">кандидат?</tspan></text>
-  <text class="branch" x="790" y="1007">кандидат проверен</text>
-  <text class="branch" x="920" y="1065">да</text><path class="line" d="M900 1070 H970 V475 H650"/>
-  <text class="branch" x="790" y="1144">нет</text>
-  <path class="line" d="M680 1070 H490 V1092"/>
-  <path class="io" d="M315 1094 H665 L645 1150 H295 Z"/><text class="label" x="480" y="1118"><tspan x="480">Вывести winners, время,</tspan><tspan x="480" dy="19">журнал и график</tspan></text>
+  <ellipse class="term" cx="500" cy="55" rx="100" ry="30"/><text class="label" x="500" y="61">Начало</text>
+  <path class="edge" d="M500 85 V120"/>
+  <path class="io" d="M320 120 H700 L680 200 H300 Z"/><text class="label" x="500" y="167">Ввод параметров гонки и шин</text>
+  <path class="edge" d="M500 200 V245"/>
+  <path class="decision" d="M500 245 L645 295 L500 345 L355 295 Z"/><text class="label" x="500" y="301">Вход корректен?</text>
+  <text class="branch" x="520" y="367">да</text><path class="edge" d="M500 345 V375"/>
+  <rect class="proc" x="280" y="375" width="440" height="95" rx="5"/><path d="M294 382 V463 M706 382 V463" stroke="#25324a" stroke-width="2"/><text class="label" x="500" y="430">Полный перебор стратегий</text>
+  <path class="edge" d="M500 470 V520"/>
+  <path class="io" d="M310 520 H710 L690 600 H290 Z"/><text class="label" x="500" y="568">Планы, критерий и журнал</text>
+  <path class="edge" d="M500 600 V650"/>
+  <ellipse class="term" cx="500" cy="680" rx="100" ry="30"/><text class="label" x="500" y="686">Конец</text>
+  <text class="branch" x="690" y="282">нет</text><path class="edge" d="M645 295 H770"/>
+  <path class="io" d="M790 245 H960 L940 320 H770 Z"/><text class="label" x="865" y="289">Показать ошибку</text>
+  <path class="edge" d="M865 320 V355"/>
+  <ellipse class="term" cx="875" cy="382" rx="75" ry="27"/><text class="label" x="875" y="388">Конец</text>
 </svg>
